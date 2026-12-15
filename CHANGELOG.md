@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2
+
+- SoreQen Code updates itself. When a newer version is out, it says so at
+  start and installs it by itself, the same way it was installed, once the
+  session ends: nothing changes under a session that is running. The next
+  start says it is updated (or, if the install failed, the command to run).
+- `soreqen update --auto off` turns that off (`on` turns it back on); so does
+  `SOREQEN_NO_AUTO_UPDATE=1`. `soreqen update` still installs at once.
+- It looks for a new version every 4 hours instead of once a day.
+
 ## 0.1.1
 
 - Stop (Ctrl-C) ends a turn at once, including while a sub-agent is working or

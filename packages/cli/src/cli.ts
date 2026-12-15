@@ -2627,9 +2627,16 @@ export async function runCli(args: string[] = process.argv): Promise<void> {
 
   program
     .command("update")
-    .description("Install the newest SoreQen Code, the same way this one was installed")
-    .action(async () => {
-      process.exitCode = await runUpdate((line) => console.log(`  ${line}`));
+    .description("Install the newest SoreQen Code now, the same way this one was installed")
+    .option("--auto <on|off>", "Whether new versions install by themselves when a session ends (on by default)")
+    .action(async (opts: { auto?: string }) => {
+      const auto = opts.auto?.toLowerCase();
+      if (auto !== undefined && auto !== "on" && auto !== "off") {
+        console.log("  --auto takes on or off.");
+        process.exitCode = 1;
+        return;
+      }
+      process.exitCode = await runUpdate((line) => console.log(`  ${line}`), auto ? { auto } : {});
     });
 
   const skills = program.command("skills").description("SoreQen's skills: which are on, and your own");
